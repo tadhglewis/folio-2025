@@ -1,4 +1,5 @@
 import 'dotenv/config'
+import { readFileSync } from 'node:fs'
 import restart from 'vite-plugin-restart'
 import wasm from 'vite-plugin-wasm'
 import basicSsl from '@vitejs/plugin-basic-ssl'
@@ -26,6 +27,7 @@ export default {
         wasm(),
         restart({ restart: [ '../static/**', ] }), // Restart server on static file change
         nodePolyfills(),
+        { name: 'license', generateBundle() { this.emitFile({ type: 'asset', fileName: 'license.md', source: readFileSync(new URL('license.md', import.meta.url), 'utf8') }) } }, // Ship the license with the build
         // basicSsl()
     ]
 }
